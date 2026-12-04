@@ -1,3 +1,6 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()
 from mysql import connector as MyConnector
 
 def criar_tabela_aluno(conexao):
@@ -67,11 +70,11 @@ def menu():
 if __name__ == "__main__":
     try:
         conexao = MyConnector.connect(
-            host='localhost',
-            user='myapp',
-            password='myapp',
-            database='mydbpython',
-            port=3306,
+            host=os.getenv("DB_HOST", "localhost"),
+            user=os.environ["DB_USER"],
+            password=os.environ["DB_PASSWORD"],
+            database=os.environ["DB_NAME"],
+            port=int(os.getenv("DB_PORT", "3306")),
         )
 
         if conexao.is_connected:
